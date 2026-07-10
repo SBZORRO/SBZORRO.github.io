@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+set -e
+
+unset HTTP_PROXY
+unset HTTPS_PROXY
+unset ALL_PROXY
+unset NO_PROXY
+unset http_proxy
+unset https_proxy
+unset all_proxy
+unset no_proxy
+
+systemctl stop privoxy
+
+echo "Proxy environment variables unset."
+echo "Privoxy stopped."
+

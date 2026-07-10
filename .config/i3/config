@@ -47,6 +47,8 @@ exec --no-startup-id nm-applet
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3blocks
 # set $refresh_i3status killall -SIGUSR1 i3status
+set $refresh_volume pkill -RTMIN+1 i3blocks
+set $refresh_brightness pkill -RTMIN+2 i3blocks
 # bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
 # bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
 # bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
@@ -55,18 +57,18 @@ set $refresh_i3status killall -SIGUSR1 i3blocks
 #
 # Utilities:
 #
-    # Special keys to adjust volume via PulseAudio
-    bindsym XF86AudioMute exec --no-startup-id wpctl set-mute \@DEFAULT_SINK@ toggle && $refresh_i3status
-    bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume \@DEFAULT_SINK@ 5%- && $refresh_i3status
-    bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume \@DEFAULT_SINK@ 5%+ && $refresh_i3status
-    bindsym XF86AudioMicMute exec --no-startup-id wpctl set-mute \@DEFAULT_SOURCE@ toggle && $refresh_i3status
-    # Special keys to adjust brightness via brightnessctl
-    bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && $refresh_i3status
-    bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+ && $refresh_i3status
+# Special keys to adjust volume via PulseAudio
+bindsym XF86AudioMute exec --no-startup-id wpctl set-mute \@DEFAULT_SINK@ toggle && $refresh_volume
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume \@DEFAULT_SINK@ 5%- && $refresh_volume
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume \@DEFAULT_SINK@ 5%+ && $refresh_volume
+bindsym XF86AudioMicMute exec --no-startup-id wpctl set-mute \@DEFAULT_SOURCE@ toggle && $refresh_volume
+# Special keys to adjust brightness via brightnessctl
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && $refresh_brightness
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+ && $refresh_brightness
 
-    bindsym XF86Calculator exec --no-startup-id qalculate-gtk
-    # Special key to take a screenshot with grim
-    bindsym Print exec --no-startup-id scrot -s
+bindsym XF86Calculator exec --no-startup-id qalculate-gtk
+# Special key to take a screenshot with grim
+bindsym Print exec --no-startup-id scrot -s
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -76,7 +78,7 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Escape exec kitty
+bindsym $mod+Escape exec ghostty
 
 # kill focused window
 bindsym $mod+c kill
