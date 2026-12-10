@@ -9,6 +9,8 @@
 #
 # Please see https://i3wm.org/docs/userguide.html for a complete reference!
 
+exec --no-startup-id picom --daemon
+
 exec --no-startup-id libinput-gestures-setup start
 exec --no-startup-id fcitx5 -d &
 
@@ -36,9 +38,9 @@ exec --no-startup-id dunst
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -c 000000 -i "/usr/share/backgrounds/i3/i3-2240x1400.png" -t
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -c 000000 -i "/usr/share/backgrounds/i3/I3_window_manager_logo.svg.png" -t
 
-bindsym $mod+l exec --no-startup-id i3lock -c 000000 -i "/usr/share/backgrounds/i3/i3-2240x1400.png" -t
+bindsym $mod+l exec --no-startup-id i3lock -c 000000 -i "/usr/share/backgrounds/i3/I3_window_manager_logo.svg.png" -t
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
@@ -67,8 +69,15 @@ bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && $ref
 bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+ && $refresh_brightness
 
 bindsym XF86Calculator exec --no-startup-id qalculate-gtk
-# Special key to take a screenshot with grim
-bindsym Print exec --no-startup-id scrot -s
+
+# Entire screen
+bindsym Print exec --no-startup-id scrot ~/Pictures/scrot-%Y-%m-%d_%H-%M-%S.png
+# Selected region
+bindsym --release Shift+Print exec --no-startup-id scrot -s ~/Pictures/scrot-%Y-%m-%d_%H-%M-%S.png
+# Focused window
+bindsym Mod1+Print exec --no-startup-id scrot -u ~/Pictures/scrot-%Y-%m-%d_%H-%M-%S.png
+# Selected region to clipboard
+bindsym --release Ctrl+Shift+Print exec --no-startup-id scrot -s -e 'xclip -selection clipboard -t image/png -i $f && rm $f'
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -154,6 +163,10 @@ set $ws7 "7"
 set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
+
+workspace 7 output DP-2
+workspace 8 output DP-2
+workspace 9 output Dp-2
 
 # switch to workspace
 bindsym $mod+1 workspace number $ws1
